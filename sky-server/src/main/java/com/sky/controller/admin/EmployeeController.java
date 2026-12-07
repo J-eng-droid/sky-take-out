@@ -1,6 +1,7 @@
 package com.sky.controller.admin;
 
 import com.sky.constant.JwtClaimsConstant;
+import com.sky.dto.EmployeeDTO;
 import com.sky.dto.EmployeeLoginDTO;
 import com.sky.entity.Employee;
 import com.sky.properties.JwtProperties;
@@ -28,6 +29,7 @@ import java.util.Map;
 @Slf4j
 @Api(tags = "员工相关接口")
 public class EmployeeController {
+
 
     @Autowired
     private EmployeeService employeeService;
@@ -64,6 +66,19 @@ public class EmployeeController {
 
         return Result.success(employeeLoginVO);
     }
+
+
+    @PostMapping
+    @ApiOperation(value = "新增员工")
+    public Result  save(@RequestBody  EmployeeDTO employeeDTO) {
+        log.info("新增员工 {}",employeeDTO);
+        System.out.println("当前线程id: " + Thread.currentThread().getId());
+        employeeService.save(employeeDTO);
+        return Result.success();
+
+    }
+
+
 
     /**
      * 退出
