@@ -1,6 +1,5 @@
 package com.sky.service.impl;
 
-import com.alibaba.druid.sql.dialect.mysql.ast.statement.DrdsShowDDLJobs;
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
 import com.sky.constant.MessageConstant;
@@ -98,6 +97,45 @@ public class DishServiceImpl implements DishService {
 
 
 
+    }
+
+
+    @Override
+    @Transactional
+    public void updateWithFlavor(DishDTO dishDTO) {
+        Dish dish = new Dish();
+        BeanUtils.copyProperties(dishDTO, dish);
+
+        // 修改菜品基本信息（修改时间、修改人由 AutoFillAspect 自动填充）
+        dishMapper.update(dish);
+
+        // 删除原有的口味数据
+        dishFlavorMapper.deleteByDishId(dishDTO.getId());
+
+        // 重新插入新的口味数据
+        List<DishFlavor> flavors = dishDTO.getFlavors();
+        if (flavors != null && flavors.size() > 0) {
+            flavors.forEach(dishFlavor -> {
+                dishFlavor.setDishId(dishDTO.getId());
+            });
+            dishFlavorMapper.insertBatch(flavors);
+        }
+    }
+
+    @Override
+    public DishVO getByIdWithFlavor(Long id) {
+        // 查询菜品基本信息
+        Dish dish = dishMapper.getId(id);
+
+        // 查询菜品关联的口味
+        List<DishFlavor> flavors = dishFlavorMapper.getByDishId(id);
+
+        // 封装为 DishVO
+        DishVO dishVO = new DishVO();
+        BeanUtils.copyProperties(dish, dishVO);
+        dishVO.setFlavors(flavors);
+
+        return dishVO;
     }
 
 
