@@ -90,7 +90,7 @@ public class EmployeeController {
     @ApiOperation("启用禁用员工账号")
     public Result startOrStop(@PathVariable Integer status,Long id){
         log.info("启用禁用员工账号 {},{}",status,id);
-        employeeService.startOrStoop(status,id);
+        employeeService.startOrStop(status,id);
         return Result.success();
     }
 
