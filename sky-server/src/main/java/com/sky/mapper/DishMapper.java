@@ -42,6 +42,14 @@ public interface DishMapper {
 
     Page<DishVO> pageQuery(DishPageQueryDTO dishPageQueryDTO);
 
+    /**
+     * 根据条件查询菜品（套餐添加菜品时使用）
+     *
+     * @param dish
+     * @return
+     */
+    List<Dish> list(Dish dish);
+
     @Select("select * from dish where id = #{id}")
     Dish getId(Long id);
 
