@@ -31,5 +31,7 @@ public interface SetmealMapper {
     Page<SetmealVO> page(SetmealPageQueryDTO setmealPageQueryDTO);
 
 
-    SetmealVO getByid(Long id);
+    SetmealVO getById(Long id);
+
+    void deleteById(Long id);
 }

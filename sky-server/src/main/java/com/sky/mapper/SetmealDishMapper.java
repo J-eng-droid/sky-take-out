@@ -24,4 +24,5 @@ public interface SetmealDishMapper {
      */
     List<SetmealDish> getById(Long setmealId);
 
+    void deleteById(Long id);
 }

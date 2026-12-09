@@ -6,6 +6,8 @@ import com.sky.dto.SetmealPageQueryDTO;
 import com.sky.result.PageResult;
 import com.sky.vo.SetmealVO;
 
+import java.util.List;
+
 
 public interface SetmealService {
 
@@ -22,5 +24,6 @@ public interface SetmealService {
     SetmealVO getById(Long id);
 
 
+    void deleteByIds(List<Long> ids);
 
 }

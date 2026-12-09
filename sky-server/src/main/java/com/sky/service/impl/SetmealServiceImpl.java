@@ -2,10 +2,13 @@ package com.sky.service.impl;
 
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
+import com.sky.constant.MessageConstant;
+import com.sky.constant.StatusConstant;
 import com.sky.dto.SetmealDTO;
 import com.sky.dto.SetmealPageQueryDTO;
 import com.sky.entity.Setmeal;
 import com.sky.entity.SetmealDish;
+import com.sky.exception.DeletionNotAllowedException;
 import com.sky.mapper.SetmealDishMapper;
 import com.sky.mapper.SetmealMapper;
 import com.sky.result.PageResult;
@@ -58,10 +61,28 @@ public class SetmealServiceImpl implements SetmealService {
 
     @Override
     public SetmealVO getById(Long id) {
-        SetmealVO setmealVO = setmealMapper.getByid(id);
+        SetmealVO setmealVO = setmealMapper.getById(id);
         List<SetmealDish> setmealDishes = setmealDishMapper.getById(id);
         setmealVO.setSetmealDishes(setmealDishes);
         return setmealVO;
+    }
+
+    @Override
+    @Transactional
+    public void deleteByIds(List<Long> ids) {
+        //1、校验套餐状态：起售中的套餐不能删除
+        for (Long id : ids) {
+            SetmealVO setmealVO = setmealMapper.getById(id);
+            if (setmealVO != null && StatusConstant.ENABLE.equals(setmealVO.getStatus())) {
+                throw new DeletionNotAllowedException(MessageConstant.SETMEAL_ON_SALE);
+            }
+        }
+
+        //2、先删套餐与菜品的关联关系，再删套餐本身
+        for (Long id : ids) {
+            setmealDishMapper.deleteById(id);
+            setmealMapper.deleteById(id);
+        }
     }
 
 

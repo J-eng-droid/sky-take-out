@@ -1,10 +1,8 @@
 package com.sky.controller.admin;
 
 
-import com.alibaba.druid.sql.PagerUtils;
 import com.sky.dto.SetmealDTO;
 import com.sky.dto.SetmealPageQueryDTO;
-import com.sky.entity.Setmeal;
 import com.sky.result.PageResult;
 import com.sky.result.Result;
 import com.sky.service.SetmealService;
@@ -14,6 +12,8 @@ import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @Slf4j
 @RequestMapping("/admin/setmeal")
@@ -51,6 +51,15 @@ public class SetmealController {
         SetmealVO setmealVO = setmealService.getById(id);
         return Result.success(setmealVO);
 
+    }
+    @DeleteMapping
+    @ApiOperation("批量删除套餐及菜品")
+    public Result deleteByIds(@RequestParam List<Long> ids){
+        log.info("批量删除套餐及菜品 {}",ids);
+
+        setmealService.deleteByIds(ids);
+
+        return Result.success();
     }
 
 
