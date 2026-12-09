@@ -29,4 +29,12 @@ public interface SetmealService {
 
 
     void update(SetmealDTO setmealDTO);
+
+
+    /**
+     * 起售、停售套餐
+     * @param status
+     * @param id
+     */
+    void startOrStop(Integer status, Long id);
 }
