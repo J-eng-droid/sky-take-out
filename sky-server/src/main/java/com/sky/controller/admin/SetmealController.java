@@ -62,6 +62,15 @@ public class SetmealController {
         return Result.success();
     }
 
+    @PutMapping
+    @ApiOperation("修改菜品")
+    public Result update(@RequestBody SetmealDTO setmealDTO){
+        log.info("修改菜品 {}",setmealDTO);
+        setmealService.update(setmealDTO);
+        return Result.success();
+
+    }
+
 
 
 

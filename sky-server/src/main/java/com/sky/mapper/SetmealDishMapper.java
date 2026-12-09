@@ -2,6 +2,7 @@ package com.sky.mapper;
 
 import com.sky.entity.SetmealDish;
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
 import org.apache.ibatis.annotations.Select;
 
 import java.util.List;
@@ -15,6 +16,13 @@ public interface SetmealDishMapper {
 
 
     void addSetmealDish(SetmealDish setmealDish);
+
+
+    /**
+     * 批量插入套餐与菜品的关联关系
+     * @param setmealDishes
+     */
+    void addSetmealDishes(@Param("setmealDishes") List<SetmealDish> setmealDishes);
 
 
     /**
