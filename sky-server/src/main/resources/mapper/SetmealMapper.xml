@@ -29,6 +29,10 @@
         order by s.update_time desc
     </select>
 
-
+    <select id="getByid" resultType="com.sky.vo.SetmealVO">
+        select s.*, c.name as categoryName
+        from setmeal s left outer join category c on s.category_id = c.id
+        where s.id = #{id}
+    </select>
 
 </mapper>

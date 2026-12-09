@@ -29,4 +29,7 @@ public interface SetmealMapper {
 
 
     Page<SetmealVO> page(SetmealPageQueryDTO setmealPageQueryDTO);
+
+
+    SetmealVO getByid(Long id);
 }

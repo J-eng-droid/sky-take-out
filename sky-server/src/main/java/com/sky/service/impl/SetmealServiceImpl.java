@@ -56,21 +56,13 @@ public class SetmealServiceImpl implements SetmealService {
         return new PageResult(page.getTotal(),page.getResult());
     }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    @Override
+    public SetmealVO getById(Long id) {
+        SetmealVO setmealVO = setmealMapper.getByid(id);
+        List<SetmealDish> setmealDishes = setmealDishMapper.getById(id);
+        setmealVO.setSetmealDishes(setmealDishes);
+        return setmealVO;
+    }
 
 
 }

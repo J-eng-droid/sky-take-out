@@ -16,4 +16,12 @@ public interface SetmealDishMapper {
 
     void addSetmealDish(SetmealDish setmealDish);
 
+
+    /**
+     * 根据套餐id查询套餐菜品关系
+     * @param setmealId
+     * @return
+     */
+    List<SetmealDish> getById(Long setmealId);
+
 }
