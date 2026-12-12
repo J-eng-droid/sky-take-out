@@ -12,9 +12,11 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Set;
 
 @Slf4j
 @RequestMapping("/admin/dish")
@@ -24,12 +26,16 @@ public class DishController {
 
     @Autowired
     private DishService dishService;
+    @Autowired
+    private RedisTemplate redisTemplate;
+    
 
     @PostMapping
     @ApiOperation("新增菜品")
     public Result save(@RequestBody DishDTO dishDTO) {
         log.info("新增菜品, {}", dishDTO);
         dishService.saveWithFlavor(dishDTO);
+        cleanCache();
         return Result.success();
     }
 
@@ -46,6 +52,7 @@ public class DishController {
     public Result delete(@RequestParam List<Long> ids) {
         log.info("菜品批量删除 {}", ids);
         dishService.deleteBatch(ids);
+        cleanCache();
         return Result.success();
     }
 
@@ -54,6 +61,7 @@ public class DishController {
     public Result update(@RequestBody DishDTO dishDTO) {
         log.info("修改菜品 {}", dishDTO);
         dishService.updateWithFlavor(dishDTO);
+        cleanCache();
         return Result.success();
     }
 
@@ -68,6 +76,7 @@ public class DishController {
     /**
      * 根据分类id查询菜品（套餐管理页面的「添加菜品」列表）
      * 只返回起售中的菜品，并携带口味
+     * 注意：管理端不读缓存，保证商家看到最新数据；用户端才走缓存
      */
     @GetMapping("/list")
     @ApiOperation("根据分类id查询菜品")
@@ -76,7 +85,19 @@ public class DishController {
         Dish dish = new Dish();
         dish.setCategoryId(categoryId);
         dish.setStatus(StatusConstant.ENABLE);
+
         List<DishVO> list = dishService.listWithFlavor(dish);
+
         return Result.success(list);
+    }
+
+    /**
+     * 清理菜品缓存：新增/修改/删除菜品后调用，避免用户端读到旧数据
+     */
+    private void cleanCache() {
+        Set keys = redisTemplate.keys("dish_*");
+        if (keys != null && !keys.isEmpty()) {
+            redisTemplate.delete(keys);
+        }
     }
 }
